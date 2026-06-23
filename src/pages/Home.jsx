@@ -66,7 +66,7 @@ export default function Home() {
       badge: "PIONEERING INNOVATION",
       headline: "Where Advanced Technology Meets Ritz-Carlton Hospitality.",
       subheading: "Experience pain-free clinical care in a boutique wellness lounge equipped with drill-free lasers and 3D intraoral scanners.",
-      image: "https://images.unsplash.com/photo-1579684389782-64d84b5e905a?q=80&w=1200",
+      image: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1200",
       btn1Text: "Reserve Consultation",
       btn1Link: "/book",
       btn2Text: "View Technology",
