@@ -45,44 +45,59 @@ export default function Home() {
     offset: ["start start", "end start"],
   });
 
-  const [textIndex, setTextIndex] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   const heroSlides = [
     {
       badge: "WELCOME TO THE SANCTUARY",
       headline: "Designing Beautiful Smiles with Precision, Comfort, and Care.",
       subheading: "A modern dental experience where advanced treatments and exceptional hospitality come together to create confident smiles.",
+      image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=1200",
       btn1Text: "Book Consultation",
       btn1Link: "/book",
       btn2Text: "Explore Treatments",
-      btn2Link: "/services"
+      btn2Link: "/services",
+      cards: [
+        { text: "Smile Makeovers", icon: "bi-stars", top: "25%", right: "20%", delay: 0.2 },
+        { text: "Personalized Care", icon: "bi-person-check", bottom: "30%", right: "15%", delay: 0.4 }
+      ]
     },
     {
       badge: "PIONEERING INNOVATION",
       headline: "Where Advanced Technology Meets Ritz-Carlton Hospitality.",
       subheading: "Experience pain-free clinical care in a boutique wellness lounge equipped with drill-free lasers and 3D intraoral scanners.",
+      image: "https://images.unsplash.com/photo-1579684389782-64d84b5e905a?q=80&w=1200",
       btn1Text: "Reserve Consultation",
       btn1Link: "/book",
       btn2Text: "View Technology",
-      btn2Link: "/technology"
+      btn2Link: "/technology",
+      cards: [
+        { text: "Advanced Tech", icon: "bi-cpu", top: "30%", right: "25%", delay: 0.2 },
+        { text: "Pain-Free Dentistry", icon: "bi-shield-heart", bottom: "25%", right: "20%", delay: 0.4 }
+      ]
     },
     {
       badge: "BESPOKE ARTISTRY",
       headline: "Smile Design Artfully Tailored to Your Facial Contours.",
       subheading: "Individually sculpted porcelain veneers and digital smile planning designed to reflect light and highlight your natural character.",
+      image: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?q=80&w=1200",
       btn1Text: "Design Your Smile",
       btn1Link: "/book",
       btn2Text: "Browse Transformations",
-      btn2Link: "/gallery"
+      btn2Link: "/gallery",
+      cards: [
+        { text: "Feldspathic Veneers", icon: "bi-gem", top: "20%", right: "15%", delay: 0.2 },
+        { text: "3D Smile Planning", icon: "bi-layers", bottom: "35%", right: "25%", delay: 0.4 }
+      ]
     }
   ];
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTextIndex((prev) => (prev + 1) % heroSlides.length);
-    }, 6000);
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 7000);
     return () => clearInterval(timer);
-  }, []);
+  }, [currentSlide]);
 
   // Hero animations maps
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.45]);
@@ -115,147 +130,154 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <section
         ref={heroRef}
-        className="min-vh-100 position-relative d-flex align-items-center justify-content-center pt-5"
+        className="min-vh-100 position-relative d-flex align-items-center overflow-hidden"
         style={{
-          background: "radial-gradient(circle at 80% 20%, rgba(200, 155, 123, 0.08) 0%, transparent 60%)",
+          background: "var(--secondary-ivory)",
         }}
       >
-        {/* Curved background line representing a smile arc */}
-        <svg className="hero-curve-bg" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
-          <path
-            fill="rgba(47, 109, 115, 0.02)"
-            fillOpacity="1"
-            d="M0,160 C240,280 480,320 720,320 C960,320 1200,280 1440,160 L1440,320 L0,320 Z"
-          ></path>
-        </svg>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSlide}
+            className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            {/* Background image with desktop horizontal Ivory fade */}
+            <div
+              className="position-absolute top-0 start-0 w-100 h-100 d-none d-lg-block"
+              style={{
+                backgroundImage: `linear-gradient(to right, rgba(250, 247, 242, 0.98) 35%, rgba(250, 247, 242, 0.75) 55%, rgba(250, 247, 242, 0.15) 100%), url(${heroSlides[currentSlide].image})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                zIndex: 1,
+              }}
+            />
+            {/* Background image with mobile vertical Ivory fade */}
+            <div
+              className="position-absolute top-0 start-0 w-100 h-100 d-lg-none"
+              style={{
+                backgroundImage: `linear-gradient(to bottom, rgba(250, 247, 242, 0.96) 65%, rgba(250, 247, 242, 0.85) 100%), url(${heroSlides[currentSlide].image})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                zIndex: 1,
+              }}
+            />
 
-        <div className="container position-relative z-3 py-5">
-          <div className="row align-items-center min-vh-100 g-5">
-            {/* Hero Left Content */}
-            <div className="col-lg-6">
-              <div style={{ minHeight: "380px" }}>
-                <AnimatePresence mode="wait">
+            <div className="container position-relative z-3 py-5">
+              <div className="row align-items-center g-5">
+                {/* Hero Left Content */}
+                <div className="col-lg-6">
                   <motion.div
-                    key={textIndex}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -30 }}
+                    initial={{ opacity: 0, x: -40 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -40 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
                   >
                     <div className="d-flex align-items-center mb-3">
                       <span className="bg-copper bg-opacity-20 text-copper px-3 py-1 rounded-pill small fw-medium text-uppercase" style={{ letterSpacing: "1.5px" }}>
-                        {heroSlides[textIndex].badge}
+                        {heroSlides[currentSlide].badge}
                       </span>
                     </div>
-                    <h1 className="mb-4">
-                      {heroSlides[textIndex].headline}
+                    <h1 className="mb-4 display-4" style={{ fontFamily: "var(--font-serif-cormorant)", fontWeight: "600" }}>
+                      {heroSlides[currentSlide].headline}
                     </h1>
                     <p className="fs-5 mb-5 opacity-90">
-                      {heroSlides[textIndex].subheading}
+                      {heroSlides[currentSlide].subheading}
                     </p>
                     <div className="d-flex gap-3 flex-wrap">
-                      <Link to={heroSlides[textIndex].btn1Link} className="btn btn-luxury btn-luxury-primary">
-                        {heroSlides[textIndex].btn1Text}
+                      <Link to={heroSlides[currentSlide].btn1Link} className="btn btn-luxury btn-luxury-primary">
+                        {heroSlides[currentSlide].btn1Text}
                       </Link>
-                      <Link to={heroSlides[textIndex].btn2Link} className="btn btn-luxury btn-luxury-secondary">
-                        {heroSlides[textIndex].btn2Text}
+                      <Link to={heroSlides[currentSlide].btn2Link} className="btn btn-luxury btn-luxury-secondary">
+                        {heroSlides[currentSlide].btn2Text}
                       </Link>
                     </div>
                   </motion.div>
-                </AnimatePresence>
-              </div>
+                </div>
 
-              {/* Dot Indicators */}
-              <div className="d-flex gap-2 mt-4 pt-2">
-                {heroSlides.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setTextIndex(idx)}
-                    className="border-0 rounded-circle transition-smooth"
-                    style={{
-                      width: "8px",
-                      height: "8px",
-                      backgroundColor: textIndex === idx ? "var(--accent-copper)" : "rgba(47, 109, 115, 0.2)",
-                      padding: 0
-                    }}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  />
-                ))}
+                {/* Hero Right Content (Floating Cards Animating Over Image) */}
+                <div className="col-lg-6 d-none d-lg-block position-relative" style={{ height: "450px" }}>
+                  {heroSlides[currentSlide].cards.map((card) => (
+                    <motion.div
+                      key={card.text}
+                      className="position-absolute"
+                      style={{
+                        top: card.top,
+                        bottom: card.bottom,
+                        right: card.right,
+                        zIndex: 5
+                      }}
+                      initial={{ opacity: 0, scale: 0.8, y: 30 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.8, y: -30 }}
+                      transition={{ duration: 0.6, delay: card.delay, ease: "easeOut" }}
+                    >
+                      <div className="glass-card px-4 py-3 d-flex align-items-center gap-3 shadow-lg border border-copper border-opacity-20">
+                        <span className="text-copper fs-4"><i className={`bi ${card.icon}`}></i></span>
+                        <span className="fw-semibold text-teal" style={{ letterSpacing: "0.5px" }}>{card.text}</span>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
             </div>
+          </motion.div>
+        </AnimatePresence>
 
-            {/* Hero Right: Immersive Expandable Portrait & Floating Cards */}
-            <div className="col-lg-6 d-flex align-items-center justify-content-center position-relative">
-              <motion.div
-                style={{ y: heroTranslateY }}
-                className="position-relative d-flex align-items-center justify-content-center"
-              >
-                {/* Centerpiece Smile Portrait */}
-                <motion.div
+        {/* Carousel Arrow & Dot Controls */}
+        <div className="position-absolute start-0 end-0 z-3" style={{ bottom: "40px" }}>
+          <div className="container d-flex justify-content-between align-items-center">
+            {/* Dots */}
+            <div className="d-flex gap-2">
+              {heroSlides.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentSlide(idx)}
+                  className="border-0 transition-smooth"
                   style={{
-                    scale: portraitScale,
-                    borderRadius: portraitBorderRadius,
-                    overflow: "hidden",
-                    width: "350px",
-                    height: "350px",
-                    border: "8px solid white",
-                    boxShadow: "0 25px 50px rgba(47, 109, 115, 0.15)",
+                    width: currentSlide === idx ? "24px" : "8px",
+                    height: "8px",
+                    borderRadius: "4px",
+                    backgroundColor: currentSlide === idx ? "var(--accent-copper)" : "rgba(47, 109, 115, 0.3)",
+                    padding: 0,
+                    transition: "all 0.3s ease"
                   }}
-                  className="bg-teal"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <img
-                    src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600"
-                    alt="Luxury smile look"
-                    className="w-100 h-100 object-fit-cover"
-                  />
-                </motion.div>
+                  aria-label={`Go to slide ${idx + 1}`}
+                />
+              ))}
+            </div>
 
-                {/* Floating Premium Cards */}
-                <motion.div
-                  className="position-absolute floating-element-1 d-none d-sm-block"
-                  style={{ opacity: floatOpacity, top: "-30px", left: "-60px" }}
-                >
-                  <div className="glass-card px-3 py-2 d-flex align-items-center gap-2">
-                    <span className="text-copper"><i className="bi bi-stars"></i></span>
-                    <span className="small fw-semibold">Smile Makeovers</span>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  className="position-absolute floating-element-2 d-none d-sm-block"
-                  style={{ opacity: floatOpacity, bottom: "20px", left: "-80px" }}
-                >
-                  <div className="glass-card px-3 py-2 d-flex align-items-center gap-2">
-                    <span className="text-copper"><i className="bi bi-shield-heart"></i></span>
-                    <span className="small fw-semibold">Pain-Free Dentistry</span>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  className="position-absolute floating-element-3 d-none d-sm-block"
-                  style={{ opacity: floatOpacity, top: "30px", right: "-70px" }}
-                >
-                  <div className="glass-card px-3 py-2 d-flex align-items-center gap-2">
-                    <span className="text-copper"><i className="bi bi-cpu"></i></span>
-                    <span className="small fw-semibold">Advanced Tech</span>
-                  </div>
-                </motion.div>
-
-                <motion.div
-                  className="position-absolute floating-element-4 d-none d-sm-block"
-                  style={{ opacity: floatOpacity, bottom: "-40px", right: "-40px" }}
-                >
-                  <div className="glass-card px-3 py-2 d-flex align-items-center gap-2">
-                    <span className="text-copper"><i className="bi bi-person-check"></i></span>
-                    <span className="small fw-semibold">Personalized Care</span>
-                  </div>
-                </motion.div>
-              </motion.div>
+            {/* Arrows */}
+            <div className="d-flex gap-3">
+              <button
+                onClick={() => setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
+                className="btn btn-luxury-secondary rounded-circle d-flex align-items-center justify-content-center"
+                style={{ width: "45px", height: "45px", border: "1px solid var(--accent-copper)", padding: 0 }}
+              >
+                <i className="bi bi-chevron-left"></i>
+              </button>
+              <button
+                onClick={() => setCurrentSlide((prev) => (prev + 1) % heroSlides.length)}
+                className="btn btn-luxury-secondary rounded-circle d-flex align-items-center justify-content-center"
+                style={{ width: "45px", height: "45px", border: "1px solid var(--accent-copper)", padding: 0 }}
+              >
+                <i className="bi bi-chevron-right"></i>
+              </button>
             </div>
           </div>
+        </div>
+
+        {/* Progress slide timer bar */}
+        <div className="position-absolute bottom-0 start-0 w-100" style={{ height: "4px", backgroundColor: "rgba(200, 155, 123, 0.15)", zIndex: 10 }}>
+          <motion.div
+            key={currentSlide}
+            initial={{ width: "0%" }}
+            animate={{ width: "100%" }}
+            transition={{ duration: 7, ease: "linear" }}
+            style={{ height: "100%", backgroundColor: "var(--accent-copper)" }}
+          />
         </div>
       </section>
 
